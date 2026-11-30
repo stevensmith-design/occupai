@@ -4,7 +4,7 @@
 
 # OccupAI
 
-**A daily security check-in for people who build with AI.** v0.2, a side project.
+**An AI security check for AI-built projects.** v0.2, a side project.
 
 Made by Steven Smith. More on OccupAI and my other work: [stevensmith.dev/occupai](https://stevensmith.dev/occupai?utm_source=github&utm_campaign=occupai)
 
