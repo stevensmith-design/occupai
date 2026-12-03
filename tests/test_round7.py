@@ -72,6 +72,7 @@ class TestFinalMessageTemplates(unittest.TestCase):
             "Needs you (outside what the scan can see):",
             "🟠 [ID] <your computer, account or dashboard>: action — Fix: <step>",
             "<check-on-your-computer line, if machine items are open>",
+            "Not checked: <gap> — <today's step> · Future scans: <step>",
             "To-do list: briefings/DATE-projects.md",
         ])
         f = self.finish

@@ -121,6 +121,17 @@ class TestRecoveryAndActions(unittest.TestCase):
             self.assertIn(f"**{stop}", rule)
         self.assertIn("end with the recovery step from howto.md", read("prompts", "run.md"))
 
+    def test_partial_checks_end_with_a_fix_for_future_scans(self):
+        rule = read("prompts", "howto.md")
+        rule = rule[rule.index("**Partial checks never end on the gap either**"):]
+        rule = rule[:rule.index("\n")]
+        for part in ("`unknown`, `incomplete`, skipped files, no audit today", '"To fix this for future scans: <step>"',
+                     "the manual check if nothing can", "no lockfile → commit it", "`exclusions`"):
+            self.assertIn(part, rule)
+        run = read("prompts", "run.md")
+        self.assertIn("## Not checked\nWhat, why, today's step, fix for future scans.", run)
+        self.assertIn("Not checked: <gap> — <today's step> · Future scans: <step>", run)
+
     def test_action_lines(self):
         howto = read("prompts", "howto.md")
         self.assertIn("One-time global fix first", howto)

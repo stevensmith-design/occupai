@@ -17,7 +17,7 @@
   ```
   If a file is missing on the first run, copy it from `KIT/templates/`.
 - **ROOT**: `projects_root` from CONFIG. **SCAN**: `python3 KIT/scan.py` (read-only; `SCAN --help`).
-- **Where the folders are:** a task created from a Claude Desktop chat runs in a device shell that sees each attached folder at `$HOME/mnt/<folder name>` (e.g. `$HOME/mnt/Desktop`). If a folder isn't at its usual path, use the mount; the script maps CONFIG's paths itself.
+- **Where the folders are:** a Claude Desktop task's shell sees each attached folder at `$HOME/mnt/<folder name>`. If a folder isn't at its usual path, use the mount; the script maps CONFIG's paths itself.
 
 ## Every run is unattended
 Don't ask; decide, note it in the report, finish. If a step is blocked, skip only that step, say what wasn't covered, and complete the rest. Output in English unless CONFIG says otherwise.
@@ -36,12 +36,14 @@ On "try again": ask for the access again if needed, then redo only the steps tha
 - **npm or PyPI unreachable:** the audit is "not checked"; it runs again next full run. The script already gives npm the system's certificates: never turn TLS checks off.
 - **Python missing:** "Install Python 3.9 or newer (on a Mac: `xcode-select --install` in Terminal)."
 
+**Partial checks never end on the gap either** (`unknown`, `incomplete`, skipped files, no audit today): "Not checked" and the final message add "To fix this for future scans: <step>", or the manual check if nothing can. Usual steps: no lockfile → commit it; test fixtures or build output → `exclusions`; no audit → "run a full scan".
+
 ## Action lines (reports and messages)
 - **Code fix:** one line, "Fix: open <project> in Claude Code and say: fix <ID> — <one-line why>". The why carries the risk from the finding (e.g. "approvals can hold tokens"), so the fixer doesn't wrongly reassure. No long prompts.
 - **One-time global fix first** when one exists for an issue in many projects (e.g. a global gitignore for `.claude/settings.local.json`).
 - **Non-code action** (rotate a key, account or GitHub settings): one line plus "say 'how do I <action>?' for steps". Give steps only when asked.
 
-## Hard rules (also enforced by the script and by the tool permissions in the setup guides)
+## Hard rules (also enforced by the script and the setup guides' tool permissions)
 - **Read only.** Never run `npm|pnpm|yarn|bun install|ci|build|test`, `pip install`, `pip-audit -r`, build or test scripts, or any project code. Malicious packages run on install.
 - **Never modify, commit, push or delete anything in the projects.** You write only inside STORAGE.
 - **Never print, copy or store secret values.** Report the file, the count and the pattern type only.
@@ -54,10 +56,10 @@ On "try again": ask for the access again if needed, then redo only the steps tha
 
 ## Efficiency rules: cut waste, not coverage
 - **Scripts do the work; you read summaries.** Check projects only through SCAN, never ad-hoc shell; what it doesn't cover is "not checked".
-- **Change-based hygiene:** `SCAN hygiene` re-checks only new or changed projects and reuses saved results for the rest. A project counts as changed when its git state or any file the checks read changes. A new script version or new exclusions re-check everything once; an incomplete last check is always redone.
-- **Dependency and news checks cover every project, changed or not.** A new advisory can affect an unchanged lockfile.
+- **Change-based hygiene:** `SCAN hygiene` re-checks only new or changed projects (git state or checked files). A new script version or new exclusions re-check everything once; an incomplete last check is always redone.
+- **Dependency and news checks cover every project, changed or not.**
 - **Short shell calls:** each may run in a fresh sandbox with no background jobs. Never delete progress files.
-- **Use `--out STORAGE/state/<step>-out.json`:** the full JSON goes there and only a summary is printed. Open it only for details you need.
+- **Use `--out STORAGE/state/<step>-out.json`:** only a summary is printed; open the file only for details you need.
 - **Keep files small.** Full runs move rows closed for 30+ days to `actioned-archive.md` (never delete); one that becomes relevant again moves back as REOPENED.
 
 ## The tracker (`STORAGE/actioned.md`)
@@ -75,9 +77,9 @@ Statuses: `open`, `done`, `not-affected`, `snoozed until YYYY-MM-DD`, `watching`
 - The user changes a status by editing the file or by telling the agent (`/occupai mark <ID> <status>`, which runs `SCAN tracker mark <ID> <status>` and writes a `user:` note).
 
 ## The security library (`STORAGE/library/`)
-- **checks.json** (schema: `KIT/schema/checks.schema.json`): one entry per tracker item, with `match` rules, `fix`, `baseline_rule` and `status_by_project`. "Done" means done *for the projects listed*; other and new projects are checked by replaying `match` (`SCAN match`).
-- **baseline.md**: the short rules a new project starts from: minimum safe versions (the newest rule per package replaces older ones), a never-use list and always-do rules. Each rule cites its check ID and date. Keep it under ~100 lines; drop rules that no longer matter. The `security-baseline` skill reads it.
-- **projects.json**: the last list of project units, for onboarding.
+- **checks.json** (schema: `KIT/schema/checks.schema.json`): one entry per tracker item, with `match` rules, `fix`, `baseline_rule` and `status_by_project`. "Done" means done *for the projects listed*; other and new projects are checked by replaying `match`.
+- **baseline.md**: the short rules a new project starts from: minimum safe versions (the newest per package wins), a never-use list and always-do rules. Each rule cites its check ID and date; keep it under ~100 lines. The `security-baseline` skill reads it.
+- **projects.json**: the last project list, for onboarding.
 - **changelog.md**: one line for every library change.
 - Machine- and account-scoped items follow `status_machine` / `status_global`.
 
@@ -101,7 +103,7 @@ Fix guidance for secrets: rotate first, then `git rm --cached <file>` and gitign
 When the user says a project is inactive, not theirs, looked after by someone else, or not to be touched, record it once: `SCAN project <name> inactive|not-mine|managed|skip|active [--note "..."]` (`<project>/<folder>` quiets that folder's dependency findings). Every command applies it: `skip` projects are never read; the others are still checked but listed only under `silenced` (no actions, no tracker rows, not in stack.md). `inactive` needs `--not-deployed`: ask "Is <project> still deployed anywhere?" first; a deployed app is still exposed, so it stays active. When the user changes `exclusions`, say "The next full run re-checks every project and can take 10–20 minutes".
 
 ## Check on your computer (things the scan can't see)
-When machine-scoped items are open, the report and its final message carry one copy-paste line, built only from the open items, for the OS that `changed` prints as `computer` (CONFIG `computer`, set at setup): macOS or Linux, "paste this into Terminal", e.g. `node -v; claude --version; python3 --version`; Windows, "paste this into PowerShell", e.g. `node -v; claude --version; py --version`. If a check's `match.machine` gives one command per OS, use that OS's command. When the user pastes the output back, compare each version with the item's fixed version in checks.json, set `status_machine` and the tracker row (done, or open with the exact upgrade command), and add a changelog line. Never ask for anything else from their machine.
+When machine-scoped items are open, the report and its final message carry one copy-paste line, built only from the open items, for the OS that `changed` prints as `computer` (CONFIG `computer`, set at setup): macOS or Linux, "paste this into Terminal" (e.g. `node -v; python3 --version`); Windows, "paste this into PowerShell" (`py --version`). If a check's `match.machine` gives one command per OS, use that OS's command. When the user pastes the output back, compare each version with the item's fixed version in checks.json, set `status_machine` and the tracker row (done, or open with the exact upgrade command), and add a changelog line. Never ask for anything else from their machine.
 
-## Lessons that shaped these rules
+## Lessons
 - npm `overrides` gotchas: one `>=` range can admit a vulnerable version when fixes ship per release line; frameworks that bundle a package (Next.js bundles `react-server-dom-*`) ignore overrides for it.

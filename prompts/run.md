@@ -67,7 +67,7 @@ Reading the results:
 - **Hygiene:** before a first-time HIGH/CRITICAL finding, rule out false positives (placeholder, detector regex, public client config, fixture) without printing values. `keys_outside_projects`: one line each, naming files as files (not folders), "move to ~/.ssh or delete". Third-party clones go under "Third-party clones" as info; list `owner_unconfirmed` owners for the user to confirm.
 - **Audit:** per project only counts of packages with their **own** advisory by severity, and the top 3 fixes (the appendix holds the full list); `via_dependency_only` ones are fixed by fixing the dependency. With `mostly_in`, add "Most are in <folder>: say '<project>/<folder> is inactive' to quiet it". A lockfile with `error` is not covered, never "no vulnerabilities". Copy `route-check` notes and one line naming `generated_skipped` folders (build output, never audited) to "Not checked". `new_since_last` / `fixed_since_last` give the weekly delta.
 - **`not_reachable`** (from `changed`): under "Not checked", "<project> isn't readable from this task: attach the projects folder to both tasks".
-- **Unknown status:** a project with critical/high items and no decision in `your_decisions` gets one line: "Is <project> still active or deployed? Say '<project> is inactive' to quiet it."
+- **Undecided project:** a project with critical/high items and no decision in `your_decisions` gets one line: "Is <project> still active or deployed? Say '<project> is inactive' to quiet it."
 - **Stack:** `new_in_stack` from save-state becomes "New in your stack: <tech> (<projects>) — news watched; <checked_locally>"; add its `add_source` to `news_sources.stack_vendors`, saying so.
 
 ## 4. Tracker and library
@@ -104,7 +104,7 @@ It never asks the user to act. Only if `news_scorecard` is on (default): affecte
 - [ ] [ID] <your computer, account or dashboard>: action — why. <action line>
 <`computer` from `changed`>: one copy-paste line from open machine-scoped items, "paste the output back to me".
 ## Not checked
-What, why, next step.
+What, why, today's step, fix for future scans.
 Tracker updates: | ID | Project | Old → new | Evidence | — say "reopen <ID>" to undo.
 ## Appendix
 Per item: what happened · "quote" — source, date; affected and fixed versions; evidence; full audit lists.
@@ -129,6 +129,7 @@ Scanned: <projects> · <managed/not-mine projects> (info only) · Not reachable:
 Needs you (outside what the scan can see):
 🟠 [ID] <your computer, account or dashboard>: action — Fix: <step>
 <check-on-your-computer line, if machine items are open>
+Not checked: <gap> — <today's step> · Future scans: <step>
 To-do list: briefings/DATE-projects.md
 ```
-Scan: every checkbox line of the to-do list, grouped by marker, up to ~12, then "N more in the to-do list"; "Needs you" only when it has items. "Scanned:" comes from `changed`, also on quiet days. <step> is howto.md's action line ("open <project> in Claude Code and say: …" or "say 'how do I …?'").
+Scan: every checkbox line of the to-do list, grouped by marker, up to ~12, then "N more in the to-do list"; "Needs you" only when it has items. "Not checked:" one line per gap, up to ~3. "Scanned:" comes from `changed`, also on quiet days. <step> is howto.md's action line ("open <project> in Claude Code and say: …" or "say 'how do I …?'").
