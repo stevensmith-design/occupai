@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- **"Not checked" says how to fix it for future scans:** every gap in a scan (`unknown`, `incomplete`, skipped files, a project without a lockfile, a daily run without the audit) now comes with today's step and "To fix this for future scans: <step>" (e.g. commit the lockfile, or add a test-fixture or build-output folder to `exclusions`), or names the manual check when no setting can cover it. The scan's chat message gets a "Not checked:" line per gap (up to ~3), so a message never ends on the problem. Paid for by trimming wording in `howto.md`.
+
 ## 0.2.0 (2026-11-23)
 More trustworthy, easier-to-act-on reports. The briefing states claims only as its sources do and checks its top items against them before saving; setup and full runs add the official security pages for the tech your projects use; setup offers weekdays only.
 Clearer messages: the scan says what it scanned, groups what needs you under "Needs you", and puts the whole to-do list in the chat. Scanner fixes: Supabase row level security (#24), Python affected ranges (#25), paused audits (#26), and honest "not checked" reporting for unreadable projects, unaudited ecosystems and news that wasn't in yet (#2, #19, #1). Scanner version 0.1.10.
