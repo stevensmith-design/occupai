@@ -2,11 +2,9 @@
   <img src="assets/hero-pixel-menacing.png" alt="OccupAI: a pixel-art purple octopus holding two yellow folders, with small virus icons around it" width="640">
 </p>
 
-# OccupAI
+# OccupAI: AI security check for AI-built projects
 
-**An AI security check for AI-built projects.** v0.2, a side project.
-
-Made by Steven Smith. More on OccupAI and my other work: [stevensmith.dev/occupai](https://stevensmith.dev/occupai?utm_source=github&utm_campaign=occupai)
+[stevensmith.dev/occupai](https://stevensmith.dev/occupai?utm_source=github&utm_campaign=occupai) · v0.2, a side project by Steven Smith.
 
 I build a lot of small projects with AI coding agents, and I wanted something that tells me each morning what's new in security that touches my stack, checks whether any of it is in my projects, and remembers what I've already dealt with. OccupAI is that, packaged so you can run it too: a few agent automations (prompts, a read-only Python script and two skills) for the AI agent you already use. Everything it does to your projects is read-only, and you stay in charge of every fix.
 
