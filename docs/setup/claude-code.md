@@ -2,7 +2,7 @@
 
 > **Status: untested end to end.** Flags and rule syntax were checked against the [CLI reference](https://code.claude.com/docs/en/cli-reference), [headless](https://code.claude.com/docs/en/headless) and [permissions](https://code.claude.com/docs/en/permissions) docs on 2026-11-16.
 
-Easiest: run `claude` in the kit folder and say **"Set up OccupAI"** ([SETUP.md](../../SETUP.md)). Claude Code can't create local schedules itself, so step 6 of SETUP.md ends with the cron or launchd lines below.
+Easiest: run `claude` in the kit folder and say **"Set up OccupAI"** ([SETUP.md](../../SETUP.md)). Claude Code can't create local schedules itself, so after setup, schedule the two runs with the cron or launchd lines below.
 
 ## Skills (optional)
 ```

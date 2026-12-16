@@ -21,7 +21,7 @@ Read `KIT/prompts/howto.md`, then follow `KIT/prompts/run.md`. `run` does the br
 ### `status`
 Read-only summary; don't run any scan.
 1. Run `SCAN tracker list`.
-2. Reply with: counts by status; every `open` and `REOPENED` row grouped by priority if the latest `*-projects.md` report gives one (🔴 / 🟠 / 🟡 / ⚪), one line each, as `[ID] item (since <date>) — note`; snoozed rows with their dates; the dates of the latest daily and full reports in `STORAGE/briefings/`, flagging any that look missed.
+2. Reply with: counts by status; every `open` and `REOPENED` row grouped by priority if the latest `*-projects.md` report gives one (🔴 / 🟠 / 🟡 / ⚪), one line each, as `[ID] item (since <date>) — note`; snoozed rows with their dates; the dates of the latest `*-news.md` and `*-projects.md` reports in `STORAGE/briefings/` and of the last full run (from the projects report headings), flagging any that look missed.
 
 ### `mark <ID> <status>`
 Status is one of `open`, `done`, `not-affected`, `watching`, `snoozed until YYYY-MM-DD`. Accept natural wording ("not affected", "snooze until Dec 1") and convert it.
