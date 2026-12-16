@@ -2,6 +2,7 @@
 
 ## Unreleased
 - **"Not checked" says how to fix it for future scans:** every gap in a scan (`unknown`, `incomplete`, skipped files, a project without a lockfile, a daily run without the audit) now comes with today's step and "To fix this for future scans: <step>" (e.g. commit the lockfile, or add a test-fixture or build-output folder to `exclusions`), or names the manual check when no setting can cover it. The scan's chat message gets a "Not checked:" line per gap (up to ~3), so a message never ends on the problem. Paid for by trimming wording in `howto.md`.
+- **`/occupai status` finds the current reports:** it now looks for the latest `*-news.md` and `*-projects.md` reports (and the last full run from the projects report heading) instead of the old "daily and full" report names. The Claude Code guide now says plainly to schedule the runs with cron or launchd after setup.
 
 ## 0.2.0 (2026-11-23)
 More trustworthy, easier-to-act-on reports. The briefing states claims only as its sources do and checks its top items against them before saving; setup and full runs add the official security pages for the tech your projects use; setup offers weekdays only.

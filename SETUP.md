@@ -1,6 +1,6 @@
 # Set up OccupAI (instructions for the AI agent)
 
-Speak plainly: the user may not be technical. KIT is this file's folder (absolute path). Everything happens in this chat (step 6's first run aside): never send the user to app menus, settings or permission lists. The hard rules in `KIT/prompts/howto.md` apply; every stop ends with one step and "reply **try again**".
+Speak plainly: the user may not be technical. KIT is this file's folder (absolute path). Everything happens in this chat (fallbacks, step 6's first run aside): never send the user to app menus, settings or permission lists. The hard rules in `KIT/prompts/howto.md` apply; every stop ends with one step and "reply **try again**".
 
 ## 1. Check Python
 Run `python3 -c "import sys; print(sys.version_info >= (3, 9))"`. If it's missing or prints `False`, say: "OccupAI needs Python 3.9 or newer. On a Mac, run `xcode-select --install` in Terminal, then reply **try again**."
@@ -11,7 +11,7 @@ In one message, as multiple choice:
 2. **What time should it run?** Default 08:00 · "Every day (Recommended)" · "Weekdays only". Hint: "pick a time your computer is usually on".
 3. **Notifications?** Default: on.
 
-"Show me the folders": its top-level folders as a numbered list, one per line, in two groups: **Projects** and **Looks like a backup or copy, skipped unless you pick it** (backup, archive, copy, old or dated names). Reply with numbers, names or "all suggested". Several folders: use their common parent and exclude the rest. Say: "New folders in <projects folder> are watched automatically until you tell me to skip them."
+"Show me the folders": its top-level folders as a numbered list, one per line, in two groups: **Projects** and **Looks like a backup or copy, skipped unless you pick it** (backup, archive, copy, old or dated names). Reply with numbers, names or "all suggested". Several folders: use their common parent; exclude the rest. Say: "New folders in <projects folder> are watched automatically until you tell me to skip them."
 
 ## 3. Folder access and the data folder
 Check the projects folder exists (suggest close matches for typos). Say "Stay on this chat for a moment: a pop-up will appear for each folder. Tick 'Don't ask again' and click Allow.", then request access to it yourself. If KIT isn't inside the projects folder, add KIT to that request: the daily tasks need it too. Refused? "This often happens if you switched away. Reply **ask again**." Then: "Or add them with + → Add folder"; "Or run setup from Claude Code on this folder". Then:
